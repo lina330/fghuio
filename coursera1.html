@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Photo Gallery</title>
+  <style>
+    /* --- CSS (ancien fichier gallery.css) --- */
+    body {
+      margin: 2%;
+      border: 1px solid black;
+      background-color: #b3b3b3;
+    }
+
+    #image {
+      line-height: 650px;
+      width: 575px;
+      height: 650px;
+      border: 5px solid black;
+      margin: 0 auto;
+      background-color: #8e68ff;
+      background-image: url('');
+      background-repeat: no-repeat;
+      color: #FFFFFF;
+      text-align: center;
+      background-size: 100%;
+      margin-bottom: 25px;
+      font-size: 150%;
+      transition: background-image 0.4s ease-in-out, color 0.4s;
+    }
+
+    .preview {
+      width: 10%;
+      margin-left: 17%;
+      border: 10px solid black;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .preview:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    img {
+      width: 95%;
+    }
+  </style>
+
+  <script>
+    /* --- JavaScript (ancien fichier gallery.js) --- */
+    function upDate(previewPic) {
+      // Récupère la div principale
+      let imageDiv = document.getElementById("image");
+
+      // Met à jour l'image de fond et le texte
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.innerHTML = previewPic.alt;
+    }
+
+    function unDo() {
+      // Restaure l'état initial
+      let imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.innerHTML = "Hover over an image below to display here.";
+    }
+  </script>
+</head>
+
+<body>
+  <div id="image">
+    Hover over an image below to display here.
+  </div>
+
+  <img class="preview"
+       alt="Styling with a Bandana"
+       src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/bacon.jpg"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()">
+
+  <img class="preview"
+       alt="With My Boy"
+       src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/bacon2.JPG"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()">
+
+  <img class="preview"
+       alt="Young Puppy"
+       src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/389177/bacon3.jpg"
+       onmouseover="upDate(this)"
+       onmouseout="unDo()">
+</body>
+</html>
